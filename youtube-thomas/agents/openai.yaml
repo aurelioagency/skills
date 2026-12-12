@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube estilo Thomas"
+  short_description: "Portadas, descripciones y títulos para tus videos"
+  default_prompt: "Usá $youtube-thomas para crear la portada, la descripción lista para pegar y tres títulos A/B de mi video."
