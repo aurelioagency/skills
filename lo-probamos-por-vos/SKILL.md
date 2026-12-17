@@ -18,7 +18,7 @@ Serie de Instagram de Aurelio: comprobar si un recurso cumple su promesa y mostr
 
 ## Carpeta única de la serie
 
-Leer [references/carpeta.md](references/carpeta.md) al preparar o entregar un episodio. Todos los recursos comparten una raíz persistente llamada `Lo probamos por vos`, y cada recurso tiene su propia carpeta. Reutilizar la raíz configurada entre chats; no crear otra raíz por fecha o sesión. Guardar juntos el video original de pantalla, el TXT completo con diálogo e indicaciones de grabación y los archivos generados por el recurso, preservando sus dependencias. No crear bitácoras para organizarlo. La organización del material es parte de la entrega, no una nueva prueba.
+Leer [references/carpeta.md](references/carpeta.md) al preparar o entregar un episodio. La raíz va directamente en la carpeta principal Documentos del usuario: `Documentos/Lo probamos por vos/<Recurso>/`. Nunca dentro de Codex, outputs ni carpetas por fecha o chat. No volver a preguntar dónde guardar: esta ubicación ya está definida. Guardar juntos el video original de pantalla, el TXT completo con diálogo e indicaciones de grabación y los archivos generados por el recurso, preservando sus dependencias. No crear bitácoras para organizarlo. La organización del material es parte de la entrega, no una nueva prueba.
 
 ## Etapa 1: pantallazo antes de probar
 

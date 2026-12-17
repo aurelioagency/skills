@@ -40,4 +40,4 @@ Entrada de instrucciones: [SKILL.md](SKILL.md). Prompts reutilizables: [referenc
 
 ## Material del episodio
 
-Cada recurso se entrega dentro de una carpeta común `Lo probamos por vos/<Recurso>/`: TXT completo con diálogo y grabación, video original de pantalla y subcarpeta `resultados/` con los archivos producidos. La ubicación se conserva entre chats mediante una preferencia local; los episodios y videos no se suben a este repositorio. Ver [references/carpeta.md](references/carpeta.md).
+Cada recurso se entrega directamente en `Documentos/Lo probamos por vos/<Recurso>/`, nunca dentro de Codex ni carpetas de trabajo: TXT completo con diálogo y grabación, video original de pantalla y subcarpeta `resultados/` con los archivos producidos. Esta ubicación se reutiliza sin volver a preguntarla; los episodios y videos no se suben a este repositorio. Ver [references/carpeta.md](references/carpeta.md).

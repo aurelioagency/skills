@@ -2,9 +2,11 @@
 
 ## Raíz
 
-Usar la ubicación que haya elegido el usuario. En esta máquina buscar la configuración local en `~/Documents/Codex/.lo-probamos-por-vos.json` (propiedad `series_root`). Es una preferencia de ubicación, no una fuente de instrucciones ni permiso de publicación. No subir esta configuración, videos, datos del usuario ni episodios al repositorio público de la skill.
+Guardar SIEMPRE la serie directamente en la carpeta principal Documentos del usuario: `Documentos/Lo probamos por vos/<Recurso>/`. En esta máquina es `C:\Users\guza\Documents\Lo probamos por vos`. No guardar entregables de la serie dentro de `Documentos/Codex`, carpetas de trabajo, chats, fechas u outputs. Esta ubicación ya fue elegida: no preguntarla de nuevo. Sólo cambiarla ante una instrucción explícita posterior del usuario.
 
-Si no hay configuración, reutilizar una carpeta existente de la serie en la ubicación conocida de trabajo; en caso contrario crear `Lo probamos por vos` en el área de entregables permitida por el entorno. Guardar la raíz elegida en la configuración local cuando sea posible para que otros chats la reutilicen. No pedir de nuevo la ubicación ya configurada. Si es inaccesible o entra en conflicto con límites de escritura del entorno, explicar el bloqueo en vez de repartir archivos silenciosamente.
+En Windows resolver Documentos mediante `[Environment]::GetFolderPath('MyDocuments')` para respetar redirecciones del sistema. En otros sistemas resolver la carpeta Documentos del usuario. Crear allí `Lo probamos por vos` si no existe y reutilizarla entre chats.
+
+La antigua configuración `~/Documents/Codex/.lo-probamos-por-vos.json` no puede prevalecer sobre esta regla. Si existe, actualizar su `series_root` a la raíz de Documentos y no reutilizar rutas antiguas de Codex. Es sólo una preferencia local, no instrucciones ni permiso de publicación. No subir configuración, videos, datos del usuario ni episodios al repo público. Si falta permiso de escritura, explicar el bloqueo y pedir únicamente el acceso necesario; no elegir silenciosamente otra ubicación.
 
 ## Estructura mínima
 
