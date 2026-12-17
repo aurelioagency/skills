@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lo probamos por vos"
+  short_description: "Del recurso al reel: prueba, nota y guion de Aurelio"
+  default_prompt: "Usá $lo-probamos-por-vos con este recurso para preparar la prueba y convertir sus resultados en un guion con cámara y pantalla."

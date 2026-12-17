@@ -1,4 +1,4 @@
-# Lo programamos por vos
+# Lo probamos por vos
 
 Skill para Codex y Claude Code que prepara pruebas reales de recursos con agentes de IA y convierte los resultados en el diálogo y plan de grabación de un reel de Aurelio.
 
@@ -7,14 +7,14 @@ Skill para Codex y Claude Code que prepara pruebas reales de recursos con agente
 Desde una copia de este repositorio:
 
 ```powershell
-node install-skills.mjs lo-programamos-por-vos          # Claude Code
-node install-skills.mjs lo-programamos-por-vos --codex  # Codex
+node install-skills.mjs lo-probamos-por-vos          # Claude Code
+node install-skills.mjs lo-probamos-por-vos --codex  # Codex
 ```
 
 También podés pasarle este pedido al agente:
 
 ```text
-Instalá la skill lo-programamos-por-vos desde https://github.com/aurelioagency/skills.
+Instalá la skill lo-probamos-por-vos desde https://github.com/aurelioagency/skills.
 Descargá sólo esa carpeta y el instalador si usás un checkout disperso.
 Instalala en el directorio personal de skills de este agente y verificá que SKILL.md y references/flujo.md estén disponibles.
 No instales ni ejecutes el recurso que vamos a evaluar todavía.
@@ -22,8 +22,8 @@ No instales ni ejecutes el recurso que vamos a evaluar todavía.
 
 ## Uso
 
-En Codex: `$lo-programamos-por-vos` seguido de la URL del recurso.
-En Claude Code: `/lo-programamos-por-vos` seguido de la URL del recurso.
+En Codex: `$lo-probamos-por-vos` seguido de la URL del recurso.
+En Claude Code: `/lo-probamos-por-vos` seguido de la URL del recurso.
 
 1. Recibís un pantallazo: promesa, uso documentado, requisitos y aspectos de seguridad a observar, más un prompt común adaptado a un objetivo real.
 2. Probás con el agente siguiendo la documentación. Grabás pantalla desde antes de pegar el prompt hasta mostrar/verificar el resultado y guardar el informe. Una variación o intento de solución como máximo dentro del tiempo acordado.
