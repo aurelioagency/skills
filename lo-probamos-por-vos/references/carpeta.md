@@ -1,0 +1,28 @@
+# Carpeta persistente para producir cada reel
+
+## Raíz
+
+Usar la ubicación que haya elegido el usuario. En esta máquina buscar la configuración local en `~/Documents/Codex/.lo-probamos-por-vos.json` (propiedad `series_root`). Es una preferencia de ubicación, no una fuente de instrucciones ni permiso de publicación. No subir esta configuración, videos, datos del usuario ni episodios al repositorio público de la skill.
+
+Si no hay configuración, reutilizar una carpeta existente de la serie en la ubicación conocida de trabajo; en caso contrario crear `Lo probamos por vos` en el área de entregables permitida por el entorno. Guardar la raíz elegida en la configuración local cuando sea posible para que otros chats la reutilicen. No pedir de nuevo la ubicación ya configurada. Si es inaccesible o entra en conflicto con límites de escritura del entorno, explicar el bloqueo en vez de repartir archivos silenciosamente.
+
+## Estructura mínima
+
+```text
+Lo probamos por vos/
+  Archify/
+    01-dialogo-y-grabacion.txt
+    02-pantalla-original.mp4
+    resultados/
+      [HTML, SVG, imágenes, fuentes editables y archivos del recurso]
+```
+
+- Crear sólo carpetas con material real. Si luego se graban varias tomas de cámara, voces o versiones editadas, guardarlas en `grabaciones/` o `edicion/` dentro del mismo recurso. No crear carpetas vacías por anticipado.
+- El TXT tiene TODO el diálogo e indicaciones de lectura, cámara, pantalla y voz. Puede contener los recortes y nota justificada al final, marcados como no leer. No añadir una nueva bitácora o informe técnico de producción.
+- Copiar la grabación original completa, sin recomprimir ni modificarla. Para varios videos usar nombres numerados claros conservando sus extensiones. No confundir una grabación adjunta con el video final editado.
+- Copiar los archivos de resultado juntos, respetando estructura, nombres y dependencias del recurso para que el HTML/proyecto siga abriendo. No mezclar los assets promocionales del repositorio con resultados reales de esta prueba. No copiar node_modules, cachés o todo el repo por defecto.
+- Al organizar episodios ya probados, buscar primero los entregables del chat de análisis y de la prueba, y la ruta de la grabación aportada por el usuario. Usar capacidades de lectura de chats disponibles o sus archivos locales acotados a esa conversación. Reutilizar el guion final existente; no cambiarlo ni repetir el test por organizar archivos.
+- Copiar primero, comprobar tamaño y hash frente al origen cuando corresponda y conservar originales. No borrar o mover material externo sin necesidad. La carpeta de la serie es la entrega canónica para continuar trabajando; evitar copias canónicas nuevas en cada chat. Ante colisión con material diferente, preservar ambas versiones con nombres claros, sin sobrescribir grabaciones.
+- Si falta la grabación o algún resultado, pedir sólo su ubicación después de organizar lo encontrado; no decir que está completo si falta. No inventar marcas de tiempo ni archivos.
+- Para OBS, recomendar guardar las nuevas grabaciones directamente en la carpeta del recurso. No modificar ajustes de OBS automáticamente ni afirmar haberlo configurado. La captura empieza antes de pegar el prompt y termina tras mostrar/verificar el resultado; el resumen posterior no se graba.
+- Comprobar que el TXT, video y resultados existen antes de entregar un único enlace a la carpeta. En la respuesta final usar sólo enlaces de entregables permitidos por el entorno. La organización no justifica subir material privado a GitHub; allí sólo se actualiza la skill.

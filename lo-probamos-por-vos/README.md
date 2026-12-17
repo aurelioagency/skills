@@ -37,3 +37,7 @@ Objetivo interno: mantener la producción sencilla y rápida. No se impone un pl
 Un agente con acceso de lectura a la web/repositorios y archivos aportados. La skill no necesita paquetes ni API keys propios. OBS es opcional para capturar la prueba; las dependencias del recurso se evalúan por separado antes de ejecutarlo. La instalación de esta skill no instala los recursos evaluados.
 
 Entrada de instrucciones: [SKILL.md](SKILL.md). Prompts reutilizables: [references/flujo.md](references/flujo.md).
+
+## Material del episodio
+
+Cada recurso se entrega dentro de una carpeta común `Lo probamos por vos/<Recurso>/`: TXT completo con diálogo y grabación, video original de pantalla y subcarpeta `resultados/` con los archivos producidos. La ubicación se conserva entre chats mediante una preferencia local; los episodios y videos no se suben a este repositorio. Ver [references/carpeta.md](references/carpeta.md).
