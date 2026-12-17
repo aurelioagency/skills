@@ -14,7 +14,7 @@ Vamos a probar este recurso: [URL].
 
 ## Pedido de cierre en el mismo chat
 
-Pegar sólo cuando el usuario decida terminar, DESPUÉS de detener la grabación. No incluir este pedido en el prompt de inicio. Mantener los cinco puntos y el máximo de 120 palabras: no sustituirlos por la antigua ficha extensa de diez apartados. Conservar cualquier hallazgo de seguridad material de forma breve y sin ocultarlo para cumplir la extensión.
+Alternativa sólo si el chat de planificación no puede leer el chat de prueba. En el circuito normal no pedir este informe: el usuario vuelve al chat de planificación y solicita revisar los resultados directamente. Si hace falta usarlo, pegarlo en el chat de prueba sólo cuando el usuario decida terminar, DESPUÉS de detener la grabación. No incluir este pedido en el prompt de inicio. Mantener los cinco puntos y el máximo de 120 palabras: no sustituirlos por la antigua ficha extensa de diez apartados. Conservar cualquier hallazgo de seguridad material de forma breve y sin ocultarlo para cumplir la extensión.
 
 ```text
 Resumí esta prueba en cinco puntos, máximo 120 palabras en total:
@@ -27,6 +27,16 @@ Usá sólo lo ocurrido, sin inventar. Respondé acá, sin crear archivos ni regi
 ```
 
 ## Lo que el usuario trae a la skill
+
+Mensaje normal, en el MISMO chat de planificación donde invocó la skill al inicio, sin invocarla de nuevo:
+
+```text
+Ya terminé de probarlo en el otro chat. Andá y revisá los resultados y armame el diálogo completo con las indicaciones para grabar.
+```
+
+La skill busca la prueba por el recurso ya conocido. No exigir informe ni ID si puede localizarla. El diálogo y la entrega se completan en este chat de planificación, no en el de prueba.
+
+Sólo si no se puede leer la conversación, admitir esta entrada alternativa:
 
 ```text
 Usá $lo-probamos-por-vos para convertir esta prueba en el guion final y el plan de grabación.

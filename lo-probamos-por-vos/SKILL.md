@@ -7,6 +7,15 @@ description: Prepara y convierte pruebas reales de recursos con agentes de IA en
 
 Serie de Instagram de Aurelio: comprobar si un recurso cumple su promesa y mostrar resultados reales. El entregable final es un diálogo oral listo para grabar, con una tabla de tiempos, cámara y evidencia de pantalla. La instalación sola no demuestra utilidad.
 
+## Circuito obligatorio entre los dos chats
+
+1. **Chat de planificación (este chat):** el usuario invoca la skill y pasa el recurso. Entregar aquí el panorama breve y el prompt genérico listo para copiar en OTRO chat. Conservar en el contexto el recurso y la URL; no ejecutar la prueba aquí ni pedir que el usuario gestione una ficha de seguimiento.
+2. **Chat de prueba (otro chat):** el usuario pega el prompt y usa el recurso mientras graba pantalla. Este chat sirve para ejecutar y comprobar la herramienta; no trasladar allí el trabajo de guion, puntuación y entrega de esta skill.
+3. **Vuelta al chat de planificación original:** cuando el usuario diga «ya terminé», «andá y revisá los resultados» o equivalente, continuar la skill en este mismo chat sin pedir que la invoque de nuevo ni que repita el recurso. Buscar la conversación de prueba pertinente usando la URL/nombre recordados y los chats recientes accesibles; comprobar la identidad y leer los resultados/archivos. Pedir cuál es sólo si hay ambigüedad real o no se logra localizar. No exigir de entrada título, ID, informe ni texto pegado.
+4. **Cierre en este chat de planificación:** con los resultados leídos, generar aquí la nota justificada, el diálogo completo de aproximadamente un minuto y las indicaciones de cámara/pantalla/voz en off. Organizar el TXT, la grabación disponible y los archivos del recurso en `Documentos/Lo probamos por vos/<Recurso>/`. Las correcciones y la versión final del diálogo se resuelven aquí.
+
+El informe breve es sólo alternativa cuando no se puede acceder a la conversación de prueba; no forma parte obligatoria del circuito ni del prompt inicial. No enviar al usuario al chat de prueba para que genere el guion final. Al terminar la preparación, basta indicar: «Probalo en otro chat; cuando termines, volvé acá y decime que revise los resultados».
+
 ## Forma de trabajar
 
 - Escribir en español rioplatense, claro y directo. Respuestas operativas cortas; no volcar todo este manual al usuario. El guion final sí debe estar completo. Es para un reel, no un reporte técnico. No crear registros, bitácoras, recibos ni archivos de informe por iniciativa de esta skill: el chat existente basta. Los archivos que el recurso genere como parte de su funcionamiento documentado sí corresponden; no prohibirlos ni confundirlos con un registro adicional de producción.
