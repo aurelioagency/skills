@@ -26,7 +26,7 @@ En Codex: `$lo-probamos-por-vos` seguido de la URL del recurso.
 En Claude Code: `/lo-probamos-por-vos` seguido de la URL del recurso.
 
 1. Recibís un pantallazo: promesa, uso documentado, requisitos y aspectos de seguridad a observar, más un prompt común adaptado a un objetivo real.
-2. Probás con el agente siguiendo la documentación. Grabás pantalla desde antes de pegar el prompt hasta mostrar y verificar el resultado. Después detenés OBS y pedís el informe por separado; no se graba ese paso. El uso del recurso no tiene un límite artificial de tiempo o intentos.
+2. Probás con el agente siguiendo la documentación. Grabás pantalla desde antes de pegar el prompt hasta mostrar y verificar el resultado. Después detenés OBS y pedís un resumen de cinco puntos y hasta 120 palabras por separado; no se graba ese paso ni se crean registros de la prueba. El uso del recurso no tiene un límite artificial de tiempo o intentos.
 3. Volvés con el informe o chat, tu experiencia y tiempo real. Video o capturas son opcionales; para recortes exactos se necesita poder inspeccionar el video.
 4. Recibís veredicto, nota justificada, guion técnico con tiempos y textos separados para cámara y narración sobre pantalla. La voz del resultado se puede grabar mirando la compu, sólo audio o filmándote mientras leés y comentás.
 

@@ -9,7 +9,7 @@ Serie de Instagram de Aurelio: comprobar si un recurso cumple su promesa y mostr
 
 ## Forma de trabajar
 
-- Escribir en español rioplatense, claro y directo. Respuestas operativas cortas; no volcar todo este manual al usuario. El guion final sí debe estar completo.
+- Escribir en español rioplatense, claro y directo. Respuestas operativas cortas; no volcar todo este manual al usuario. El guion final sí debe estar completo. Es para un reel, no un reporte técnico. No crear registros, bitácoras, recibos ni archivos de informe por iniciativa de esta skill: el chat existente basta. Los archivos que el recurso genere como parte de su funcionamiento documentado sí corresponden; no prohibirlos ni confundirlos con un registro adicional de producción.
 - Trabajar por etapas según lo recibido. URL sola: análisis previo y preparación. Informe/chat/resultados: evaluación y guion. Video: identificar recortes si se puede inspeccionar. No reiniciar etapas ya completadas.
 - El usuario prueba el recurso con un agente en otro chat y vuelve con evidencia. Durante la preparación esta skill no ejecuta el recurso: entrega el pantallazo y el prompt para otro chat. El prompt de prueba sí pide instalar y usar la herramienta de verdad según su documentación. El usuario autorizó acciones reales propias de la prueba, incluidos envíos de CV y mensajes o publicaciones pertinentes; no imponer modo simulación ni prohibiciones generales. Delimitar destinatarios, contenido y cuenta con datos del usuario cuando falten; no inferir campañas masivas o acciones ajenas a la prueba. Hacer el análisis de lectura sin pedir confirmaciones rutinarias.
 - Usar casos y datos reales del usuario con su autorización existente: CV y preferencias para empleo; Aurelio y cliente ideal para ventas. No sustituirlos por datos ficticios por defecto. Pedir sólo los datos necesarios que falten. No publicar datos personales, claves, tokens ni información confidencial en los materiales del reel.
@@ -41,16 +41,16 @@ Dar estas instrucciones breves al usuario cuando prepare la prueba:
 - Preparar OBS y privacidad antes de grabar. Usar ventana angosta del chat, texto grande y captura legible en vertical; ocultar paneles innecesarios. Si necesita configuración: lienzo/salida 1080×1920, 30 FPS, captura de ventana, mantener proporciones. Hacer una comprobación de lectura de 10 segundos en el celular. Para interfaces anchas, tomar evidencia adicional enfocada sin cortar información relevante.
 - Empezar a grabar pantalla justo ANTES de pegar el prompt común. Mantenerla durante instrucciones, ejecución, intervenciones, errores, resultado y verificación. No hace falta grabarse a cámara ni narrar en vivo.
 - Grabar la comprobación real: abrir ofertas, verificar empresas, reproducir archivos, mostrar el diagrama o resultado. No terminar apenas diga el agente «listo».
-- Tras el primer resultado, comprobarlo. Continuar el uso y resolver pasos siguiendo la documentación según lo requiera el caso, sin límites artificiales de tiempo o intentos. Registrar errores e intervenciones; no ocultarlos ni continuar sólo para fabricar una demo favorable. El usuario decide cuándo terminar.
-- No modificar el código para conseguir el éxito en la prueba principal. Si el usuario autoriza arreglos después, identificarlos como una prueba distinta.
+- Tras el primer resultado, comprobarlo. Continuar el uso y resolver pasos siguiendo la documentación según lo requiera el caso, sin límites artificiales de tiempo o intentos. Mantener los errores e intervenciones visibles en la conversación; no crear archivos de seguimiento ni continuar sólo para fabricar una demo favorable. El usuario decide cuándo terminar.
+- No modificar el código para conseguir el éxito en la prueba principal. Si el usuario autoriza arreglos después, distinguirlos en el chat de la prueba original, sin crear un registro aparte.
 - Detener OBS después de mostrar y comprobar el resultado. DESPUÉS, sin grabar, pegar el pedido de informe en el mismo chat. El informe no forma parte del prompt inicial ni del material que debe filmarse. Marcar momentos útiles durante la prueba si es fácil; no exigir revisar toda la grabación.
 - Si aparecen secretos, pausar y ocultarlos; conservar una nota del corte. No grabar datos sensibles para luego confiar sólo en el desenfoque.
 
-Usar el pedido de cierre de [references/flujo.md](references/flujo.md). No se requieren cámara ni animaciones durante la prueba.
+Usar el pedido de cierre de [references/flujo.md](references/flujo.md), por separado y sin grabar. El informe posterior es sólo texto en el chat: cinco puntos, máximo 120 palabras en total, más un enlace al resultado si existe. No generar un archivo ni ampliar con anexos, metadatos, comandos, logs o inventarios de validaciones. No se requieren cámara ni animaciones durante la prueba.
 
 ## Etapa 3: recibir evidencia y evaluar
 
-Entrada mínima: informe del agente más experiencia del usuario y tiempo real. Admitir también el chat completo. Video/capturas ayudan pero no son obligatorios para escribir. Para recortes con marcas exactas de origen se necesita inspeccionar el video; sin él, dar descripciones de tomas y marcar tiempos de origen pendientes, nunca inventarlos. Si es video, usar capacidades disponibles de comprensión de video y sus instrucciones.
+Entrada mínima: el resumen breve o el chat de la prueba; sumar experiencia del usuario y tiempo real si están disponibles. No exigir completar una ficha larga. Admitir también el chat completo. Video/capturas ayudan pero no son obligatorios para escribir. Para recortes con marcas exactas de origen se necesita inspeccionar el video; sin él, dar descripciones de tomas y marcar tiempos de origen pendientes, nunca inventarlos. Si es video, usar capacidades disponibles de comprensión de video y sus instrucciones.
 
 Distinguir: resultado observado por el usuario, afirmación del agente y evidencia inspeccionada. Verificar enlaces o archivos disponibles cuando haga falta para sustentar conclusiones. Si falta una prueba crucial, pedir una sola aclaración o evidencia puntual y avanzar lo independiente. No pedir repetir toda la prueba. No inventar errores, cantidades, costos, frases literales o reacciones.
 
@@ -68,7 +68,7 @@ Usar esta ponderación estable, total 0–10, presentada públicamente de 1 a 10
 | ¿Justifica el costo? | 0–1 | 0 costo/tiempo/requisitos no compensan el resultado; 1 sí compensan para el perfil evaluado. |
 | ¿Es transparente? | 0–1 | 0 faltan explicaciones materiales; 1 explica costos, límites, datos y permisos relevantes. Transparencia no equivale a seguridad. |
 
-Cada subtotal necesita un motivo basado en evidencia. Sin información suficiente: pendiente, no inventar ni convertir desconocimiento en cero. Un bloqueo cronometrado se comunica como «no completamos la prueba en X minutos», sin demostrar por sí solo que no funciona. El usuario puede revisar la nota; no ajustarla para hacer el video más entretenido.
+Cada subtotal necesita un motivo basado en evidencia. Sin información suficiente: pendiente, no inventar ni convertir desconocimiento en cero. Un bloqueo se explica por su causa observada, sin demostrar por sí solo que la herramienta no funciona. El usuario puede revisar la nota; no ajustarla para hacer el video más entretenido.
 
 Seguridad lleva una conclusión separada: problema confirmado / riesgo condicionado / duda pendiente / sin alertas observadas en el alcance revisado. No certifica seguridad. Un problema grave confirmado puede impedir recomendarlo aunque la suma sea alta. Nunca ocultarlo en el promedio.
 

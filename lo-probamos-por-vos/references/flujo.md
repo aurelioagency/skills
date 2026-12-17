@@ -9,15 +9,21 @@ Vamos a probar este recurso: [URL].
 
 1. Leé el README y las instrucciones enlazadas. Explicame brevemente qué promete, qué necesita y cómo indica usarlo.
 2. Antes de instalar, revisá los scripts de instalación, permisos, manejo de credenciales y avisos de seguridad conocidos. Diferenciá problemas comprobados de dudas. Si encontrás un riesgo grave, detenete y explicalo.
-3. Instalá y usá el recurso siguiendo el recorrido documentado más sencillo para comprobar si cumple lo que promete, sin modificar su código para hacerlo funcionar. Usá los datos reales que te proporcione; pedime los que falten. Realizá las acciones propias de ese uso, incluidos envíos o publicaciones si corresponden al caso que probamos. Cuidá mis archivos, cuentas y credenciales. Mostrá el resultado y comprobá que funcione. Registrá cualquier paso faltante o intervención adicional.
+3. Instalá y usá el recurso siguiendo el recorrido documentado más sencillo para comprobar si cumple lo que promete, sin modificar su código para hacerlo funcionar. Usá los datos reales que te proporcione; pedime los que falten. Realizá las acciones propias de ese uso, incluidos envíos o publicaciones si corresponden al caso que probamos. Cuidá mis archivos, cuentas y credenciales. Mostrá el resultado y comprobá que funcione. Si falta un paso o necesitás intervenir, decímelo en el chat. No crees un registro ni un informe de la prueba; ahora sólo estamos usando el recurso.
 ```
 
 ## Pedido de cierre en el mismo chat
 
-Pegar sólo cuando el usuario decida terminar, DESPUÉS de detener la grabación. No incluir este pedido en el prompt de inicio.
+Pegar sólo cuando el usuario decida terminar, DESPUÉS de detener la grabación. No incluir este pedido en el prompt de inicio. Mantener los cinco puntos y el máximo de 120 palabras: no sustituirlos por la antigua ficha extensa de diez apartados. Conservar cualquier hallazgo de seguridad material de forma breve y sin ocultarlo para cumplir la extensión.
 
 ```text
-Resumí qué probamos, qué resultado obtuvimos, qué funcionó, qué falló y qué dificultades, costos o riesgos encontramos. Usá sólo lo que ocurrió en esta prueba. Incluí el enlace y la versión si los conocemos, ejemplos o archivos que permitan comprobar el resultado y qué promesas quedaron sin verificar. No expongas credenciales ni inventes datos o tiempos.
+Resumí esta prueba en cinco puntos, máximo 120 palabras en total:
+1. Qué probamos y qué resultado concreto obtuvimos.
+2. Qué funcionó y qué falló o quedó sin comprobar.
+3. Qué ayuda o correcciones hicieron falta.
+4. Costos, tiempo y requisitos relevantes, sólo si los conocemos.
+5. Seguridad: problema confirmado o duda importante; si no se revisó, decilo.
+Usá sólo lo ocurrido, sin inventar. Respondé acá, sin crear archivos ni registros. Agregá únicamente el enlace al resultado si existe. Es material para un reel, no un informe técnico.
 ```
 
 ## Lo que el usuario trae a la skill
