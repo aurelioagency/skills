@@ -6,6 +6,7 @@ A collection of reusable skills for AI coding agents (Claude Code, Codex, and si
 
 | Skill | Description |
 |---|---|
+| [lo-programamos-por-vos](lo-programamos-por-vos/) | **Codex and Claude Code.** Reels de Aurelio basados en pruebas reales: análisis previo del recurso, prompt común, evidencia de resultados, escala Aurelio y diálogo con tiempos, cámara y voz sobre pantalla. |
 | [brand-mascot](brand-mascot/) | **Codex only.** Creates a reusable brand mascot and consistent new poses from one canonical master, using Codex ImageGen plus local Python color correction, protected props, strict transparency, and five visual QA gates. |
 | [business-ai-audit](business-ai-audit/) | Evidence-led business workflow discovery that produces a living roadmap of practical AI, automation, and process-improvement opportunities. |
 | [fable-5-protocol](fable-5-protocol/) | Cost-aware quality protocol that raises cheaper Claude models (Haiku / Sonnet / Opus) toward Fable 5 discipline: answer structure, verification habits, and project/API instructions to cut spend without cutting rigor. |
