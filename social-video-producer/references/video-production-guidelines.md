@@ -35,7 +35,7 @@ These rules capture generic production taste and QA decisions established across
 - For multiple HeyGen avatar segments, default to a provider job queue: write `manifests/heygen-jobs.json`, cap work by `maxConcurrency`, and delegate one ready job per worker. This is the normal workflow, not a separate opt-in, unless the user explicitly disables delegation. Workers must claim/freeze/fail jobs through a job-state helper instead of hand-editing the queue.
 - In the modular script-to-video workflow, paid HeyGen jobs are only for lip-sync intro/outro segments such as `opening*`, `intro*`, `outro`, or `closing*`. Never create a paid `*_full`, `whole`, `combined`, or `deliverable-avatar-segment` that merges opening + body + outro.
 - The body/middle belongs to local HyperFrames animation, even when the final deliverable is called an "avatar video." A correct pre-paid summary should read like: `HeyGen jobs = opening3, outro; local animation = body1..bodyN; expected paid seconds ~= intro + outro only`.
-- Before paid HeyGen work, run a read-only plan audit or spawn a read-only Plan Auditor subagent. This gate must pass before any worker can claim or submit provider jobs.
+- Before paid HeyGen work, run a read-only plan audit. This gate must pass before any worker can claim or submit provider jobs.
 
 ## ElevenLabs Audio And Caption Generation
 
@@ -480,7 +480,7 @@ tl.to("#bg-video", { scale: 1, duration: 1.22, ease: "power3.inOut" }, 0.86);
 ## Review Before Returning
 
 - Always inspect preview screenshots before telling the user a visual change is done.
-- For modular avatar-video projects, use read-only verification agents by default: Plan Auditor before paid provider work, Animation QA Auditor before final assembly, and Final Render Auditor before final answer. "Read-only" means no provider calls and no edits to source/media/render/assembly files; auditors may only write audit reports under `manifests/audits/`. If subagents are unavailable, run the same checks locally and save reports under `manifests/audits/`.
+- For modular avatar-video projects, run three read-only gates: plan before paid provider work, animation before final assembly, and final render before the final answer. "Read-only" means no provider calls and no edits to source/media/render/assembly files; the only write is an audit report under `manifests/audits/`.
 - Do not rely only on code or render logs for design validation.
 - Use targeted snapshots at the exact timestamps affected by the change.
 - Open at least one full-resolution frame when spacing, alignment, typography, or cropping is the issue.

@@ -18,7 +18,7 @@ Si la URL firmada no expirara, se podría compartir libremente y cualquiera con 
 
 ## Variables de entorno necesarias
 
-Según el proveedor elegido en el Paso 0 del SKILL.md:
+Según el proveedor elegido en el Paso 10 del SKILL.md:
 
 - **Cloudflare R2**: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`.
 - **Backblaze B2**: `B2_KEY_ID`, `B2_APPLICATION_KEY`, `B2_BUCKET_NAME`, `B2_ENDPOINT`.

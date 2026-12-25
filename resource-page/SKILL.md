@@ -11,8 +11,8 @@ La página no aparece en la lista de `/blog`, lleva `noindex` y no hay ningún l
 
 ## Lugar en el flujo
 
-1. El usuario aprueba el video en `social-video-producer` → se sube a Drive.
-2. **Esta skill** crea la página y devuelve su URL.
+1. El usuario aprueba el video en `social-video-producer`.
+2. **Esta skill** crea la página apenas hay aprobación, sin esperar a Drive, y devuelve su URL.
 3. `replykaro-automation` crea la automatización con `--link <esa URL>`. Esa URL es el único link que manda la automatización (los mensajes ya no los envía Aurelio a mano: los envía ReplyKaro).
 
 Todo es parte del mismo "aprobado". No pedir un segundo OK.

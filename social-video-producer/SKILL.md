@@ -38,16 +38,17 @@ Every video this skill produces lives under that one root, named after the skill
 
 **The project slug must be descriptive of the video's actual topic, in kebab-case** — the same rule `social-carousel-generator` uses for its `<tema-en-kebab-case>` delivery folder. Never name the project after the source filename, a date, or any other non-descriptive label (`0824`, `video1`, `final2`, `clip`). Derive the slug from what the video is actually about — the hook, the product, or the main topic — once enough of the script or transcript is known to name it (for script-driven projects, right after parsing the script; for burn-in-captions or contextual-overlays projects, right after the Transcript Approval Gate, since the slug is not knowable before the transcript is read). If a project must be created before the topic is known, use a short placeholder and rename the folder plus every file inside it that carries the slug as soon as the topic is confirmed — never ship a delivery folder or final filename still named after a placeholder.
 
-The root holds two things: one delivery folder per video, named **only** after the descriptive slug and split into `source\` (every media file this skill produced — final video, cover, transcript) and `output\` (the `caption-<slug>.txt` and nothing else, so the editor has one obvious place to drop the finished cut), and a single `.work\` folder where every project's working tree lives out of the way. The user's own untouched originals stay in `.work\<slug>\raws\`; they do **not** ship in `source\`. Once the user approves the delivery, `publish-to-drive.mjs` mirrors that same `source\` + `output\` split into the Aurelio **Reels** shared drive under a folder named only `<slug>\` and then **deletes the whole `.work\<slug>\` tree** — the delivery folder and the Drive copy are all that survive (see **Publish To Drive**). Adding the posting date and the `_post` suffix is a separate publishing skill's job, done when the content actually goes out on social — never here.
+The root holds two things: one delivery folder per video, named **only** after the descriptive slug and split into `source\` (the standalone cover and the transcript) and `output\` (the finished video with the cover as frame 0, `caption-<slug>.txt`, and `dm-reply-<slug>.txt` when there is one), and a single `.work\` folder where every project's working tree lives out of the way. The user's own untouched originals stay in `.work\<slug>\raws\`; they do **not** ship in `source\`. Once the user approves the delivery, `publish-to-drive.mjs` mirrors that same `source\` + `output\` split into the Aurelio **Reels** shared drive under a folder named only `<slug>\` and then **deletes the whole `.work\<slug>\` tree** — the delivery folder and the Drive copy are all that survive (see **Publish To Drive**). Adding the posting date and the `_post` suffix is a separate publishing skill's job, done when the content actually goes out on social — never here.
 
 ```text
 social-video-producer\<script-slug>\           <- DELIVERY: only what the user consumes
-  source\                                      <- every media file the skill produced
-    <slug>-subs.mp4
+  source\                                      <- standalone cover and transcript
     <slug>-portada.png
     transcript-<slug>.txt
-  output\                                      <- ONLY the post description
+  output\                                      <- what gets posted
+    <slug>-subs.mp4                            <- finished video, cover burned in as frame 0
     caption-<slug>.txt
+    dm-reply-<slug>.txt                        <- only when the caption promises a resource by DM
 
 social-video-producer\.work\<script-slug>\     <- the project; the user never has to open it
   source\
@@ -220,9 +221,9 @@ node "<skill-dir>\scripts\audit-modular-plan.mjs" --project "<project>" --max-av
 
 - Treat any `audit-modular-plan.mjs` failure as a hard stop before paid provider work.
 - If `audit-modular-plan.mjs --output` is used, the output path must stay under `manifests\audits\`.
-- Keep paid/provider work off the main thread by default. Start one subagent or worker per ready job or small batch from `manifests\heygen-jobs.json`; each worker must claim its job, submit or wait for that specific HeyGen generation, freeze the completed output, and update the queue/manifests. Use `maxConcurrency` as the cap.
-- Delegated HeyGen workers are the default for script-to-video projects. The main agent owns planning, audio QA, animation, assembly, and final verification; workers own paid avatar jobs only. If multi-agent tools are unavailable, process the same queue sequentially with `heygen-job-state.mjs`.
-- Do not ask for a separate user opt-in for routine HeyGen worker delegation once the user has requested this workflow. It is part of the default project execution unless the user explicitly disables delegation.
+- Work the queue in `manifests\heygen-jobs.json` with `heygen-job-state.mjs`: claim the job, submit or wait for that specific HeyGen generation, freeze the completed output, and update the queue/manifests.
+- Hand jobs to workers only when several independent ones are ready at the same time and waiting on them would hold up local work: one job per worker, `maxConcurrency` as the cap. With a single job, or when multi-agent tools are unavailable, do it in the main thread. The main agent owns planning, audio QA, animation, assembly, and final verification; workers own paid avatar jobs only.
+- Do not ask for a separate opt-in for that delegation once the user has requested this workflow; skip it if the user disables delegation.
 - Subagents must not duplicate each other: before submitting, claim the job with `heygen-job-state.mjs`, then re-check `assets\avatar\`, `manifests\paid-assets.json`, and the job `requestFingerprint`.
 - Subagents must reject any job whose id or segment text indicates `full`, `whole`, `combined`, `body`, `middle`, or a 40-60 second whole-script avatar clip. They must mark it failed/blocked and report it, not submit it.
 - Download and freeze every completed paid output into `assets\avatar\` or `assets\` with a manifest recording remote id/session/page URL, local path, source audio, source text, and status.
@@ -230,9 +231,9 @@ node "<skill-dir>\scripts\audit-modular-plan.mjs" --project "<project>" --max-av
 - If a paid output was accidentally created, preserve it and use/download it when possible.
 - If replacing audio under an existing avatar clip, prefer the exact source audio used to generate that HeyGen lip sync. New audio under old lips can drift.
 
-### Default HeyGen Worker Delegation
+### HeyGen Worker Delegation
 
-After `plan-heygen-jobs.mjs`, the main agent must inspect `manifests\heygen-jobs.json`, choose up to `maxConcurrency` jobs with `status: "ready"`, and spawn one worker per job. Do not assign the same job id twice. Do not wait on workers while non-overlapping local work remains.
+After `plan-heygen-jobs.mjs`, inspect `manifests\heygen-jobs.json`. If several jobs have `status: "ready"`, choose up to `maxConcurrency` and start one worker per job. Do not assign the same job id twice. Do not wait on workers while non-overlapping local work remains.
 
 The main agent keeps ownership of:
 
@@ -299,15 +300,15 @@ Steps:
 8. Final response: job id, status, remote id/session/page URL, local output path, and any issue.
 ```
 
-### Default Read-Only Verification Agents
+### Verification Gates
 
-Use verification subagents by default for script-to-video projects. These auditors are separate from HeyGen workers. They are read-only by contract: no provider calls, no paid submissions, no deletion/cancellation, and no edits to source, media, render, provider, or assembly files. Their only allowed write is an audit report under `manifests\audits\`.
+The main agent runs the three gates below itself, at the points indicated, using the required checks listed in each template. A gate makes no provider calls, no paid submissions, no deletion/cancellation, and no edits to source, media, render, provider, or assembly files; its only write is an audit report under `manifests\audits\`. Start a separate read-only auditor with the template only when the user asks for an independent review.
 
-If multi-agent tools are unavailable, the main agent must run the same scripts and checklist locally. Do not skip the gate.
+Do not skip a gate.
 
-**Plan Auditor, before HeyGen workers**
+**Plan gate, before any HeyGen job**
 
-Spawn after `segments.json`, `audio-request.json`, `audio-meta.json`, and `heygen-jobs.json` exist, and before any paid HeyGen worker is allowed to claim a job. The Plan Auditor must run `audit-modular-plan.mjs` and compare the manifests to this skill and `references/video-production-guidelines.md`.
+Run it after `segments.json`, `audio-request.json`, `audio-meta.json`, and `heygen-jobs.json` exist, and before any paid HeyGen job is claimed: run `audit-modular-plan.mjs` and compare the manifests to this skill and `references/video-production-guidelines.md`.
 
 Plan Auditor prompt template:
 
@@ -338,11 +339,11 @@ Final response:
 PASS or FAIL, audit report path, paid jobs summary, local animation summary, and exact blocking issues.
 ```
 
-The main agent must not spawn HeyGen workers unless the Plan Auditor passes and `manifests\audits\plan-audit.json` has `ok: true`.
+Do not claim or submit any HeyGen job unless the plan gate passes and `manifests\audits\plan-audit.json` has `ok: true`.
 
-**Animation QA Auditor, before final assembly**
+**Animation gate, before final assembly**
 
-Spawn after the shared middle/outro composition has snapshots and overflow checks. The Animation QA Auditor reviews generated HTML/source, snapshots, and QA reports against the production guide.
+Run it after the shared middle/outro composition has snapshots and overflow checks: review generated HTML/source, snapshots, and QA reports against the production guide.
 
 Animation QA prompt template:
 
@@ -375,9 +376,9 @@ PASS or FAIL, inspected files/snapshots, and exact visual/timing issues.
 
 The main agent must fix failed Animation QA findings before final assembly.
 
-**Final Render Auditor, before final answer**
+**Final render gate, before the final answer**
 
-Spawn after final MP4s are rendered or assembled. This auditor verifies artifacts only.
+Run it after final MP4s are rendered or assembled. It verifies artifacts only.
 
 Final Render Auditor prompt template:
 
@@ -759,7 +760,7 @@ Caption positioning over video with people:
 - Before fixing the vertical caption position, inspect frames of the clip to locate the speaker's face. Sample **every distinct camera framing in the video**, not "2-3 timestamps" blindly — a talking-head clip cuts between a wide intro and a tight close-up, the speaker leans in, a background screen appears and the face drops. For each framing, find the LOWEST the chin gets.
 - Captions must NOT cover the face. If the face is in the upper/middle third, place captions in the visible lower third (but above the platform UI safe zone). If the face is centered, use the band between the chin and the safe zone.
 - **The caption band follows the face across shots; it is never one fixed Y for a video whose framing changes.** If the chin's vertical position moves materially between shots, a fixed band that clears the face in one shot lands across the mouth in another. For burned-in captions this is what `--zones` on `build-burn-in-captions.mjs` is for (see the Burn-In branch). "Below the face" also means *not* stranded at the very bottom of the frame in the shots where the face rides high — each shot gets a band just below its own chin.
-- **In a wide/full-body shot the caption goes on the chest, just below the chin, the same rule as the close framings.** Never push the band down to sit below the speaker's hand or held object (mic, prop, phone): the text belongs next to the face, where the viewer is looking, not further down the body. The user corrected this explicitly (2026-10-19): an earlier version of this rule anchored the wide-shot band under the hand/prop, which was wrong. The band may overlap the hand or the prop if that is what sits right under the chin; it must never cover the face. Re-derive the chin position per project; do not reuse a marginBottom number from a previous video's wide shot.
+- **In a wide/full-body shot the caption goes on the chest, just below the chin, the same rule as the close framings.** Never push the band down to sit below the speaker's hand or held object (mic, prop, phone): the text belongs next to the face, where the viewer is looking, not further down the body. The band may overlap the hand or the prop if that is what sits right under the chin; it must never cover the face. Re-derive the chin position per project; do not reuse a marginBottom number from a previous video's wide shot.
 - **A crossfade or dissolve between two framings is not an instant cut.** Measure the zone boundary at the point the OUTGOING framing's face position stops matching the shot, not the point the transition starts — a caption word that starts just before a 0.2–0.3s crossfade will be on screen mostly during/after it, so it should take the position of the shot it resolves into, not the one it started in. Sample frames in ~0.1s steps across the suspected cut to find where the dissolve actually lands, the same way `wide_precise`/`close_precise` grids are built in this doc.
 - Minimum horizontal padding: 120px per side at 1080px width.
 - `overflow: hidden` on every caption container.
@@ -957,8 +958,8 @@ para tu próximo video       y esta skill lo arregla
   set in display type reads as a stray dot hanging off a centred line. It is also
   all-or-nothing: a comma in the middle commits you to a full stop at the end. Question
   marks are the exception; they carry meaning, not just rhythm.
-- **House cyan, always**, the same as the captions inside the video. That is what makes the
-  grid recognisable.
+- **The colour follows the video's caption style** (`--style`, see below): white for the house
+  captions, cyan only when the captions use the cyan accent.
 
 **Do not mix the big and small size inside the first or third line by default.** The default
 shape is one line fully small, one line fully big, one line fully small — wrapping just one
@@ -984,20 +985,11 @@ changes the rendered size per video based on word count, which is the exact inco
 fixed numbers exist to prevent. When asked to nudge the block, apply only the specific change
 requested (e.g. a given `--y-offset`) and leave the sizes untouched.
 
-The exact invocation behind the right-hand cover, worth copying verbatim as a starting
-point (the sizes and `--fit` are what make it fill the frame):
-
-```powershell
---line "Claude ignoró" --line "*la herramienta*" --line "y esta *skill* lo arregla" `
-  --anchor bottom --small-size 82 --big-size 150 --fit
-```
-
-
 ### Building It
 
 ```powershell
 node "<skill-dir>\scripts\build-cover.mjs" --project "<project>" --input "raws\<video>.mp4" --frame 19.0 `
-  --style white --line "esta skill te da" --line "*10 ganchos*" --line "para tu próximo video" --anchor bottom --fit
+  --style white --line "esta skill te da" --line "*10 ganchos*" --line "para tu próximo video" --anchor bottom
 ```
 
 **Pass `--style` to match the video's captions** — `white` for the plain white Neue Montreal
@@ -1005,30 +997,27 @@ captions (white fill, no outline, soft drop), `cyan` for Inter/cyan captions (cy
 black outline). Omitting it defaults to `cyan`; a burn-in job that shipped white captions
 wants `--style white`.
 
-**Always pass `--fit`.** The cover is judged at thumbnail size, so a headline that stops
-short of the margin is a headline set too small — `--fit` grows both sizes until the widest
-line just reaches it. Width left unused is legibility thrown away.
+**Leave `--fit` off by default.** Every cover uses the same fixed sizes, so a short headline
+and a long one look like the same account. Use `--fit` only when the user asks for bigger
+text on one cover.
 
-The `66 / 160` house sizes are a *starting ratio*, not a floor, and their 1:2.4 contrast is
-harder than the format usually runs (~1:1.9). When the small lines look weak next to the
-big word, raise them with `--small-size` and give the big word back some room with
-`--big-size` — `--small-size 82 --big-size 150 --fit` is a good second try. The small text
-carries most of the sentence; it has to be readable on its own.
+The script defaults are `66 / 160`; pass `--small-size` and `--big-size` when this account has
+its own fixed pair. If the headline does not fit or reads weak at those sizes, reword it or
+move a word to another line instead of changing the sizes.
 
 Budget the width before writing the headline: at the house sizes a big word runs about
 `0.163 x frameWidth` per character and a small one about `0.067 x frameWidth`, against a
 usable width of `frameWidth - 140/1080 x frameWidth`. In practice that is ~10 big
-characters or ~25 small ones on a line, and `--fit` then scales the whole block up from
-there. The script measures the real font metrics and refuses to render an over-wide line,
-but knowing the budget saves a round trip.
+characters or ~25 small ones on a line. The script measures the real font metrics and
+refuses to render an over-wide line, but knowing the budget saves a round trip.
 
-Bigger text means a taller block, so re-check `insideGridCrop` after `--fit` and nudge with
-`--y-offset` — growing the type is what pushes a block out of the profile grid's square.
+Re-check `insideGridCrop` after any change to size or position and nudge with `--y-offset`:
+the block has to stay inside the profile grid's 3:4 tile.
 
 Geometry is expressed in 1080-wide design space and scaled by `sourceWidth / 1080`, so a 4K
 source gets 4K-sized text with no arguments. The script gates the width against the real font
 metrics, verifies the rendered fill colour, and reports whether the block survives the profile
-grid's centred square crop.
+grid's centred 3:4 crop.
 
 Then **look at both outputs** — the full cover and the grid-crop preview it writes next to it.
 The text landing across the speaker's hands or a prop is the failure the script cannot see;
@@ -1071,7 +1060,7 @@ https://www.skool.com/la-casa-de-aurelio-2061
 
 Rules:
 
-- The caption opens directly with the written paragraph. There is no "Bienvenidos a la Casa de Aurelio!" greeting any more (removed 2026-10-02 at the user's request — it had become redundant); never add it back.
+- The caption opens directly with the written paragraph, with no greeting. Never add "Bienvenidos a la Casa de Aurelio!".
 - The services paragraph links and both URLs are **fixed**. Never reword, translate, shorten, or adapt them.
 - The only written block is the 2-4 line paragraph: it restates the video's strongest idea, hook, or figure — not a recap of every line spoken. No filler, no generic AI phrasing, no inflated claims. Natural rhythm for the language actually spoken in the video.
 - **Deduce the variant from what the video's outro actually says — never ask when the material already answers it.** If the outro asks the viewer to comment a word to receive something by DM (a skill, a template, a resource), insert a `Comentá <PALABRA> y te la mando por DM.` line right after the written paragraph, and make sure that exact word also appears written out in the paragraph itself. Otherwise, skip that line entirely — do not invent a comment CTA the video never asked for. Only ask the user if the outro itself leaves the intent ambiguous.
@@ -1144,7 +1133,7 @@ node "<skill-dir>\scripts\build-burn-in-captions.mjs" --transcript "<project>\as
 node "<skill-dir>\scripts\audit-caption-width.mjs" --ass "<project>\renders\source.ass" --font-file "<project>\assets\fonts\NeueMontreal-Bold.otf" --output "<project>\manifests\audits\caption-width.json"
 node "<skill-dir>\scripts\burn-in-captions.mjs" --input "<project>\raws\source.mp4" --ass "<project>\renders\source.ass" --output "<project>\renders\final\source-subs.mp4" --fonts-dir "<project>\assets\fonts"
 node "<skill-dir>\scripts\build-cover.mjs" --scan --input "<project>\raws\source.mp4" --output "<project>\snapshots\cover-scan.png"
-node "<skill-dir>\scripts\build-cover.mjs" --project "<project>" --input "raws\source.mp4" --frame 19.0 --style white --line "esta skill te da" --line "*10 ganchos*" --line "para tu próximo video" --anchor bottom --fit
+node "<skill-dir>\scripts\build-cover.mjs" --project "<project>" --input "raws\source.mp4" --frame 19.0 --style white --line "esta skill te da" --line "*10 ganchos*" --line "para tu próximo video" --anchor bottom
 node "<skill-dir>\scripts\deliver-package.mjs" --project "<project>"
 node "<skill-dir>\scripts\capture-overlay-frames.mjs" --project "<project>"
 node "<skill-dir>\scripts\composite-overlays.mjs" --project "<project>" --input "<project>\raws\source.mp4" --output "<project>\renders\final\source-overlays.mp4"
@@ -1172,7 +1161,7 @@ node "<skill-dir>\scripts\publish-to-drive.mjs" --project "<project>"   # only a
 - `build-burn-in-captions.mjs`: build an `.ass` subtitle file from an approved transcript, reading the font family from the TTF name table and inserting explicit line breaks measured against the real font metrics.
 - `audit-caption-width.mjs`: pre-encode read-only gate that measures every caption line against the usable width and fails with the offending lines. The burn-in equivalent of `check-overflow.cjs`.
 - `burn-in-captions.mjs`: burn an `.ass` file into a video in a single encode pass, copying the original audio.
-- `build-cover.mjs`: `--scan` writes a head-and-shoulders contact sheet for choosing the cover frame by looking at it; the build mode extracts that frame at native resolution and composes the house headline onto it. Takes the headline as repeated `--line`s, sets the words wrapped in `*asterisks*` at the big size so the emphasis lands per word rather than per line, places the single block with `--anchor top|center|bottom`, and with `--fit` grows the type until the widest line fills the usable width (`--small-size`/`--big-size` set the starting ratio). `--style white|cyan` picks the treatment to match the video's captions: `white` = crisp white fill, no outline, no blur, plain drop shadow (Neue Montreal / all-white captions); `cyan` = cyan fill + opaque black outline (Inter/cyan captions), default. Gates text width against the real font metrics, verifies the rendered fill colour against the requested hex, and reports whether the block survives the profile grid's centred square crop. The legacy `--top/--big/--bottom` form still builds the fixed three-line block.
+- `build-cover.mjs`: `--scan` writes a head-and-shoulders contact sheet for choosing the cover frame by looking at it; the build mode extracts that frame at native resolution and composes the house headline onto it. Takes the headline as repeated `--line`s, sets the words wrapped in `*asterisks*` at the big size so the emphasis lands per word rather than per line, places the single block with `--anchor top|center|bottom`, and with `--fit` grows the type until the widest line fills the usable width (`--small-size`/`--big-size` set the starting ratio). `--style white|cyan` picks the treatment to match the video's captions: `white` = crisp white fill, no outline, no blur, plain drop shadow (Neue Montreal / all-white captions); `cyan` = cyan fill + opaque black outline (Inter/cyan captions), default. Gates text width against the real font metrics, verifies the rendered fill colour against the requested hex, and reports whether the block survives the profile grid's centred 3:4 crop. The legacy `--top/--big/--bottom` form still builds the fixed three-line block.
 - `verify-render.mjs`: confirm duration, resolution, video stream, audio stream, and output path.
 - `capture-overlay-frames.mjs`: read `manifests/overlays.json`, render each item (`textcard`, `steplist`, `punch`) with `assets/overlay-template.html` via Playwright, and write transparent PNG frames plus `renders/overlay-frames/capture-manifest.json`. The template itself is reusable; the JSON content describing what each overlay says is not — write it fresh per video from that video's own transcript.
 - `composite-overlays.mjs`: read `overlays.json` + the capture manifest, refuse to proceed if two items share a screen zone at an overlapping time, and composite every item onto the source video in one ffmpeg `filter_complex` pass.
@@ -1206,7 +1195,7 @@ A file buried in `renders\final\` next to manifests, audits and snapshots has no
 node "<skill-dir>\scripts\deliver-package.mjs" --project "<project>"
 ```
 
-- **Before running it, list `renders\final\` and confirm it contains exactly the video(s) meant to ship — no intermediate render left behind.** `deliver-package.mjs` picks up every `.mp4`/`.mov`/`.webm` in that folder by default, so a pre-cover or pre-fix intermediate that was rebuilt but not moved out (to `renders\segments\pre-cover\` or similar) gets delivered and published alongside the real final file. This happened for real: an older no-cover render sat in `renders\final\` after a caption re-burn and both files shipped to the user's local delivery folder AND the Drive publish before it was caught. Whenever a video in `renders\final\` is rebuilt, move the file it replaces out of that folder in the same step — do not leave two videos there "to compare later." If a stray file is only discovered after `deliver-package.mjs` or `publish-to-drive.mjs` already ran, delete it from both the local delivery folder and the Drive copy, not just from the project.
+- **Before running it, list `renders\final\` and confirm it contains exactly the video(s) meant to ship — no intermediate render left behind.** `deliver-package.mjs` picks up every `.mp4`/`.mov`/`.webm` in that folder by default, so a pre-cover or pre-fix intermediate that was rebuilt but not moved out (to `renders\segments\pre-cover\` or similar) gets delivered and published alongside the real final file. Whenever a video in `renders\final\` is rebuilt, move the file it replaces out of that folder in the same step — do not leave two videos there "to compare later." If a stray file is only discovered after `deliver-package.mjs` or `publish-to-drive.mjs` already ran, delete it from both the local delivery folder and the Drive copy, not just from the project.
 - It lives inside the project, which lives inside the working directory — that is what makes the links clickable. The script refuses to run under a placeholder slug (`tmp-0826`, `video1`, `final2`), because the whole point is that the user can tell which video is which from the folder name.
 - Large files are hardlinked rather than copied, so the tidy folder costs no extra disk. Editing a delivered file edits the one in `renders\final\` too — they are the same bytes. Re-run with `--overwrite` after a re-render.
 - The folder is split into exactly two subfolders:
@@ -1227,7 +1216,7 @@ node "<skill-dir>\scripts\deliver-package.mjs" --project "<project>"
   ````
 
   (`open` on macOS, `xdg-open` on Linux.) When the user asks for "a clickable link to the folder", this is the answer — not an apology about what links cannot do. Reach for a Run block whenever the goal is an action rather than viewing a file.
-- Then, underneath: **one link per file**, relative to the working directory — `[<slug>-subs.mp4](social-video-producer/<slug>/source/<slug>-subs.mp4)`, `[caption-<slug>.txt](social-video-producer/<slug>/output/caption-<slug>.txt)` — and the absolute path as plain text to copy-paste. The script also opens the folder once on its own when it finishes.
+- Then, underneath: **one link per file**, relative to the working directory — `[<slug>-subs.mp4](social-video-producer/<slug>/output/<slug>-subs.mp4)`, `[caption-<slug>.txt](social-video-producer/<slug>/output/caption-<slug>.txt)` — and the absolute path as plain text to copy-paste. The script also opens the folder once on its own when it finishes.
 - The script also opens the folder in the file manager (`--no-open` to skip), which is the only way a folder actually opens for the user.
 - Still send the final video itself through the normal file-sending path so it previews in the conversation. If it is too large to upload, say so plainly and point at the folder.
 
@@ -1243,7 +1232,6 @@ node "<skill-dir>\scripts\publish-to-drive.mjs" --project "<project>"
 
 - The shared drive is mounted locally by Google Drive for desktop, so this is a plain folder copy — Drive syncs it up. On Windows the mount is `G:\Unidades compartidas\Aurelio\Reels`; pass `--reels "<path>"` on another machine.
 - It creates one folder per video, `<Reels>\<slug>\`, named **only** after the descriptive slug, with the **same `source\` + `output\` split** the delivery folder has. Adding the posting date and `_post` suffix (`<YYYY-MM-DD>_<slug>_post\`) is a separate publishing skill's job, done when the content is actually posted — never here. `--overwrite` replaces an existing folder; `--dry-run` shows what would be copied.
-- The finished, human-edited reel is added to that folder's `output\` later by whoever edits it — this skill only seeds `source\` and the caption.
 - **On success it deletes the whole `.work\<slug>\` build tree.** Publishing means approved, and by then the delivery folder and the Drive copy hold everything the user keeps; `.work` is only extracted audio, transcripts, manifests, snapshots, cover frames, the raw copy, and a final MP4 that is just a hardlink to the delivery copy — none of it worth its gigabyte. Pass `--keep-work` to keep it (e.g. a repair is likely). `--dry-run` reports what it would copy and delete.
 - Never run this before approval, and never as part of the same breath as `deliver-package.mjs`. Approval is a separate, explicit go-ahead from the user.
 - Large videos (100 MB+) copy instantly to the local mount but take a few minutes to finish uploading in the background; report that the copy is done and Drive is syncing, don't claim the upload is complete.
@@ -1287,11 +1275,11 @@ Invocar esta skill ya es la autorización del usuario para todo lo que ella hace
 
 ## El flujo no se corta nunca
 
-Cuando el usuario aprueba, el trabajo no termina hasta que el video esté publicado (y las automatizaciones creadas). **No se frena ni se le hace una pregunta cuya respuesta ya está escrita en las skills** (por ejemplo "¿borro la automatización más vieja?": sí, siempre). Si un paso falla (un deploy, una cuota, un permiso bloqueado), se reintenta o se usa la alternativa que la skill describe, y se sigue con el resto. Solo se frena ante algo que no se puede resolver con lo que ya está escrito, y en ese caso se dice qué falta y se deja hecho todo lo demás. El usuario no está mirando la pantalla: tiene que poder volver horas después y encontrar el reel publicado.
+Cuando el usuario aprueba, el trabajo no termina hasta que el video esté publicado (y las automatizaciones creadas). **No se frena ni se le hace una pregunta cuya respuesta ya está escrita en las skills** (por ejemplo "¿borro la automatización más vieja?": sí, siempre). Si un paso falla (un deploy, una cuota), se reintenta o se usa la alternativa que la skill describe, y se sigue con el resto. Solo se frena ante algo que no se puede resolver con lo que ya está escrito, y en ese caso se dice qué falta y se deja hecho todo lo demás. El usuario no está mirando la pantalla: tiene que poder volver horas después y encontrar el reel publicado.
 
-**Un paso que falló nunca se da por terminado.** Si algo falla en una cuenta o una red (por ejemplo la cuota 429 de ReplyKaro en @ing.gustavopaz), se vuelve a leer la skill dueña de ese paso y se aplica su receta alternativa en el mismo turno, antes de decirle al usuario que el flujo terminó. Pasó 2026-10-18: la automatización de una cuenta falló por cuota, se siguió con las redes y se la dio por cerrada, cuando la skill de ReplyKaro ya decía cargarla por el panel sin avisar. Antes del mensaje final, recorrer la lista de pasos del flujo (Drive, página, ReplyKaro en las dos cuentas, cada red) y comprobar que cada uno quedó hecho, no solo intentado.
+**Un paso que falló nunca se da por terminado.** Si algo falla en una cuenta o una red (por ejemplo la cuota 429 de ReplyKaro en @ing.gustavopaz), se vuelve a leer la skill dueña de ese paso y se aplica su receta alternativa en el mismo turno, antes de decirle al usuario que el flujo terminó. Antes del mensaje final, recorrer la lista de pasos del flujo (Drive, página, ReplyKaro en las dos cuentas, cada red) y comprobar que cada uno quedó hecho, no solo intentado.
 
-**Una orden del usuario en el chat no se vuelve a preguntar.** Si el usuario ya dijo "borrá", "andá", "hacelo", se ejecuta; si el sistema de permisos rechaza la acción, se reintenta (volviendo a buscar el elemento en la página si hace falta, o esperando si el rechazo es un fallo temporal del sistema). Frenar con "autorizame" o "borrá vos" es el último recurso, solo tras reintentar, y nunca para algo que la skill ya autoriza.
+**Una orden del usuario en el chat no se vuelve a preguntar.** Si el usuario ya dijo "borrá", "andá", "hacelo", se ejecuta; si el sistema de permisos rechaza la acción, se reintenta una sola vez (volviendo a buscar el elemento en la página si hace falta). Si la rechaza de nuevo, no se insiste ni se busca otra vía para lo mismo: se dice en una línea qué quedó sin hacer y se sigue con el resto.
 
 ## Mostrar todo, siempre, en el mensaje final
 

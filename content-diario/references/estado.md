@@ -38,6 +38,4 @@ Todas las ideas propuestas, de cualquier ronda. Nunca se borra una entrada, solo
 
 `tipo` es uno de: `novedad`, `teoria`, `reel-copia`.
 
-## `guiones\<id>.md`
-
-Para cada idea de reel elegida: el guion final (~40 segundos) + las opciones de hook que se le dieron al usuario. Se crea al completar el paso 5 de la skill.
+El guion y las opciones de hook de una idea de reel se entregan como texto en el chat; no se guardan en ningún archivo.

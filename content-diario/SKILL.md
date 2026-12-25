@@ -44,7 +44,7 @@ Antes de armar el menú, evaluá si hoy hay una **novedad fuerte**: release de m
 
 Generá ~5 ideas de carrusel + ~5 ideas de reel en total (mezclando novedad, teoría y reel-copia, según la prioridad del paso anterior). Cada una **sin excepción** con: título, link directo a la fuente puntual (el artículo/post/video/reel específico, nunca un link genérico), tipo, y el porqué en una línea. Sin link directo, la idea no se propone.
 
-Guardalas en `Documents\content-diario\backlog.json` — ver `references/estado.md` para el formato exacto. Nunca borres una idea del backlog, solo cambiale el estado (`propuesto` → `elegido` / sigue `pendiente`). Las `pendiente` se pueden volver a proponer en rondas futuras.
+Guardalas en `Documents\content-diario\backlog.json` — ver `references/estado.md` para el formato exacto. Nunca borres una idea del backlog, solo cambiale el estado (`pendiente` → `elegido`). Las `pendiente` se pueden volver a proponer en rondas futuras.
 
 Mostrá el menú numerado en el chat para que el usuario elija cualquier combinación (0 a N de cada tipo) — no hace falta que la pida, ya tiene que estar generada y guardada cuando el usuario abre la sesión de la mañana.
 

@@ -37,14 +37,9 @@ python3 scripts/generar_contrato.py assets/implementacion.md datos.json "Contrat
 
 El script sustituye los `{{PLACEHOLDERS}}`, arma el .docx con formato de contrato (Calibri 10.5, texto justificado, títulos, salto de página antes de cada anexo) y reporta los campos sin completar.
 
-5. **Verificar antes de entregar.** Convertir a PDF y mirar al menos la primera página y la de firmas:
+5. **Verificar antes de entregar.** Convertir el Word a PDF con la skill de documentos Word de la sesión y mirar al menos la primera página y la de firmas. Si no hay con qué convertirlo, decirlo al entregar.
 
-```bash
-python3 /mnt/skills/public/docx/scripts/office/soffice.py --headless --convert-to pdf salida.docx
-pdftoppm -jpeg -r 80 salida.pdf pg
-```
-
-6. **Entregar** con `present_files` y listar en el mensaje los campos que quedaron por completar.
+6. **Entregar** el archivo con la herramienta de envío de archivos de la sesión y listar en el mensaje los campos que quedaron por completar.
 
 ## Redacción de los campos de contenido
 

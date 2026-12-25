@@ -39,11 +39,11 @@ Use the browser tool (Claude in Chrome, or the built-in browser) to navigate to 
 
 **Stop here for checkpoint 1.** The captcha at the bottom is the person's to solve. Tell them plainly and wait — don't retry the form, don't re-fill it, don't treat their pause as you being stuck.
 
-Once created, open the app's edit page to read the **App ID** and **Client Secret**. Reading the secret triggers a 2FA prompt (SMS/WhatsApp/call) — that's also the person's, not yours. Ask them to complete it and paste you both values.
+Once created, open the app's edit page to read the **App ID** and **Client Secret**. Reading the secret triggers a 2FA prompt (SMS/WhatsApp/call) — that's also the person's, not yours. Ask them to complete it and write both values into `.env` themselves (`CLIENT_ID`, `CLIENT_SECRET`). Never ask for the secret in the chat.
 
 ## 2. OAuth login (get the access token)
 
-Write `.env` with `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URI` (the same nip.io URL). Generate a self-signed HTTPS cert once:
+`.env` needs `CLIENT_ID`, `CLIENT_SECRET` and `REDIRECT_URI` (the same nip.io URL). Create it with `REDIRECT_URI` filled in and the other two empty before checkpoint 1's 2FA step, so the person only has to complete them. Generate a self-signed HTTPS cert once:
 
 ```bash
 openssl req -x509 -newkey rsa:2048 -keyout localhost-key.pem -out localhost-cert.pem -days 3650 -nodes -subj "/CN=localhost"

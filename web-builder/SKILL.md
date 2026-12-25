@@ -9,8 +9,8 @@ Construye el código completo de un sitio web nuevo. El objetivo es que cada web
 
 Es una sola skill con dos módulos que se activan según lo que el usuario pida construir:
 
-- **Módulo base (siempre)** — el sitio en sí: diseño, checklist de 20 puntos, SEO, accesibilidad. Pasos 1 a 8 de este archivo.
-- **Módulo de comercio (solo si aplica)** — login, pagos con Stripe, y entrega de archivos pesados tras la compra. Se activa solo cuando el pedido incluye vender algo, cobrar acceso, o "que compre y después pueda descargar X" — ver el Paso 9. Si el pedido es una landing o un portfolio sin venta, este módulo ni se menciona.
+- **Módulo base (siempre)** — el sitio en sí: diseño, checklist de 20 puntos, SEO, accesibilidad. Pasos 1 a 9 de este archivo.
+- **Módulo de comercio (solo si aplica)** — login, pagos con Stripe, y entrega de archivos pesados tras la compra. Se activa solo cuando el pedido incluye vender algo, cobrar acceso, o "que compre y después pueda descargar X" — ver el Paso 10. Si el pedido es una landing o un portfolio sin venta, este módulo ni se menciona.
 
 No hace deploy, no compra dominio, no toca DNS, no configura Google Search Console, ni crea cuentas de Stripe o de storage — todo eso queda para que el usuario lo haga a mano.
 
@@ -119,7 +119,7 @@ Así la ventana del modelo principal guarda decisiones y código, no páginas de
 
 **Módulo de comercio:**
 - No lo actives si el usuario no pidió vender/cobrar/login — no es parte por defecto de construir una web.
-- Nunca avances con este módulo sin que el usuario haya confirmado el Paso 0 (cuentas de Stripe/storage).
+- Nunca avances con este módulo sin que el usuario haya confirmado los tres puntos del Paso 10 (cuentas de Stripe y storage, y credenciales en `.env.local`).
 - Nunca pidas ni escribas claves secretas en el chat — solo nombrás la variable de entorno y el usuario la completa en `.env.local`.
 - Nunca des acceso a la descarga basándote en el redirect del navegador tras el pago — siempre y solo tras verificar la firma del webhook de Stripe.
 - Nunca sirvas el archivo pesado directo desde una route de Next.js — siempre por URL firmada al storage externo.

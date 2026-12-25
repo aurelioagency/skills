@@ -1,6 +1,6 @@
 # Skills collection — agent onboarding
 
-This repo is a collection of agent skills, one per subfolder containing a `SKILL.md`. When a session starts inside this repo, or when a user pastes an install prompt pointing at it, run this onboarding immediately:
+This repo is a collection of agent skills, one per subfolder containing a `SKILL.md`. When the user asks to install or update a skill, or pastes an install prompt pointing at this repo, run this onboarding. For any other work in the repo, skip it:
 
 1. **Identify the skill the user wants.** If they already named one (the install prompts in each skill's README do), use it. Otherwise list the available skills (folders with a `SKILL.md`, or the table in `README.md`) and ask. Never install skills the user did not choose, and never touch skills they already have installed.
 2. **Install it permanently** with the bundled installer:
